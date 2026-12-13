@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { settings, CMS_URL } from '../lib/site';
+---
+
+<Base title="Board member access" description="Sign-in links for HVACC committee members." noindex>
+  <div class="narrow">
+    <PageHeader
+      title="Board member access"
+      lede="For elected HVACC committee members. Everything here requires you to sign in; these links don't give access on their own."
+    />
+
+    <section class="panel">
+      <h2>Committee documents</h2>
+      <p>
+        Meeting minutes, financial records, homeowner correspondence and other non-public documents are kept in a
+        private Google Drive folder. It is shared one person at a time with each board member's email address.
+      </p>
+      {
+        settings.boardDriveUrl ? (
+          <p><a class="button" href={settings.boardDriveUrl} rel="noopener">Open committee documents</a></p>
+        ) : (
+          <p class="muted">The folder link hasn't been added yet. An editor can add it under Site settings in the website editor.</p>
+        )
+      }
+      <p>
+        Sign in with the Google account the folder was shared with. If Google says <em>"You need access,"</em> you're
+        signed in with a different account. Switch accounts, or ask the President to share the folder with you.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>Edit this website</h2>
+      <p>
+        Update news, events, newsletters, forms and pages in the website editor. You'll get an email invitation the
+        first time; after that, sign in with the same email address. Changes go live a minute or two after you save.
+      </p>
+      <p><a class="button" href={CMS_URL} rel="noopener">Open the website editor</a></p>
+    </section>
+
+    <section class="panel">
+      <h2>Keep it private</h2>
+      <ul>
+        <li>Never set the Drive folder's sharing to "Anyone with the link." Add people by email only.</li>
+        <li>Never upload private documents through the website editor. Anything uploaded there is public.</li>
+        <li>When a board member's term ends, remove them from the Drive folder and the website editor.</li>
+      </ul>
+    </section>
+  </div>
+</Base>

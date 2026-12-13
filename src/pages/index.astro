@@ -1,0 +1,94 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import NewsCard from '../components/NewsCard.astro';
+import EventItem from '../components/EventItem.astro';
+import { settings, leadership, url } from '../lib/site';
+import { getEvents, getNews } from '../lib/events';
+
+const [home] = await getCollection('home');
+const { Content } = await render(home);
+const news = (await getNews()).slice(0, 3);
+const { upcoming } = await getEvents();
+const dues = settings.dues;
+---
+
+<Base description={home.data.intro}>
+  <section class="hero">
+    <h1>{home.data.heading}</h1>
+    {home.data.intro && <p class="lede">{home.data.intro}</p>}
+  </section>
+
+  <div class="home-grid">
+    <div class="stack">
+      <section class="prose">
+        <Content />
+        {settings.email && <p><a class="button" href={`mailto:${settings.email}`}>Email the committee</a></p>}
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Latest news</h2>
+          <a href={url('/news/')}>All news</a>
+        </div>
+        <div class="cards">{news.map((post) => <NewsCard post={post} />)}</div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Upcoming events</h2>
+          <a href={url('/events/')}>All events</a>
+        </div>
+        {
+          upcoming.length ? (
+            upcoming.slice(0, 3).map((event) => <EventItem event={event} />)
+          ) : (
+            <p class="muted">No events are scheduled right now. Check back soon.</p>
+          )
+        }
+      </section>
+    </div>
+
+    <aside class="stack">
+      {
+        dues?.amount && (
+          <section class="panel panel-accent">
+            <h2>Annual fee</h2>
+            <p class="big">{dues.amount}<span> per year</span></p>
+            {dues.deadline && <p>Due by <strong>{dues.deadline}</strong></p>}
+            {dues.zelleEmail && (
+              <p>
+                Pay by Zelle to <strong>{dues.zelleEmail}</strong> with your address in the memo.
+              </p>
+            )}
+            <p><a href={url('/dues/')}>All payment options</a></p>
+          </section>
+        )
+      }
+
+      <section class="panel">
+        <h2>Leadership team</h2>
+        <dl class="leaders">
+          {
+            leadership.map((l) => (
+              <div>
+                <dt>{l.role}</dt>
+                <dd>{l.name ? l.name : <a href={url('/volunteer/')}>Vacant — volunteer needed</a>}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section class="panel">
+        <h2>Quick links</h2>
+        <ul class="links">
+          <li><a href={url('/documents/')}>Forms & documents</a></li>
+          <li><a href={url('/newsletters/')}>Newsletters</a></li>
+          <li><a href={url('/home-tips/')}>Home & lawn tips</a></li>
+          <li><a href={url('/volunteer/')}>Volunteer</a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</Base>

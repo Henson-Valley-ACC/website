@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+
+interface Props {
+  event: CollectionEntry<'events'>;
+  showBody?: boolean;
+}
+const { event, showBody = false } = Astro.props;
+const { Content } = await render(event);
+const d = event.data.date;
+const month = d.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short' });
+const day = d.toLocaleDateString('en-US', { timeZone: 'UTC', day: 'numeric' });
+const weekday = d.toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', year: 'numeric' });
+---
+
+<article class="event">
+  <div class="event-date" aria-hidden="true"><span>{month}</span><strong>{day}</strong></div>
+  <div>
+    <h3>{event.data.title}</h3>
+    <p class="meta">
+      {weekday}{event.data.time && ` · ${event.data.time}`}{event.data.location && ` · ${event.data.location}`}
+    </p>
+    {event.data.summary && <p>{event.data.summary}</p>}
+    {showBody && event.body?.trim() && <div class="prose"><Content /></div>}
+  </div>
+</article>

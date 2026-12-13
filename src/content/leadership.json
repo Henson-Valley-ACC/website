@@ -1,0 +1,10 @@
+{
+  "members": [
+    { "role": "President", "name": "JC" },
+    { "role": "Vice President", "name": "E. Waldo" },
+    { "role": "Treasurer", "name": "" },
+    { "role": "Secretary", "name": "T. Bradby" },
+    { "role": "Newsletter & Events Coordinator", "name": "C. Mann" },
+    { "role": "At-Large Member", "name": "J. Soto" }
+  ]
+}

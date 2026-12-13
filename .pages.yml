@@ -1,0 +1,283 @@
+# Pages CMS configuration: https://pagescms.org/docs/configuration/
+# Editors use https://app.pagescms.org/github/Henson-Valley-ACC/website/main
+# Keep these fields in step with the schemas in src/content.config.ts.
+#
+# Everything edited here is PUBLIC. Board-only documents belong in the
+# committee's private Google Drive folder, never in this repository.
+
+media:
+  - name: images
+    label: Photos & images
+    input: public/uploads
+    output: /uploads
+    categories: [image]
+    rename: safe
+    maxsize: 5MB
+  - name: documents
+    label: PDFs & documents
+    input: public/files
+    output: /files
+    extensions: [pdf, doc, docx, xls, xlsx]
+    rename: safe
+    maxsize: 20MB
+
+content:
+  - name: news
+    label: News
+    type: collection
+    path: src/content/news
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, date, pinned]
+      search: [title, summary]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: Headline
+        type: string
+        required: true
+      - name: date
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+      - name: summary
+        label: Short summary
+        description: One or two sentences shown on the home page and news list.
+        type: text
+      - name: image
+        label: Photo (optional)
+        type: image
+        options: { media: images }
+      - name: pinned
+        label: Pin to top
+        description: Pinned posts always show first.
+        type: boolean
+        default: false
+      - name: body
+        label: Article
+        type: rich-text
+
+  - name: events
+    label: Events & Meetings
+    type: collection
+    path: src/content/events
+    filename: '{fields.date}-{primary}.md'
+    view:
+      fields: [title, date, time]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+        required: true
+        description: Events drop off the "Upcoming" list the day after this date.
+        options: { format: yyyy-MM-dd }
+      - name: time
+        type: string
+        description: 'For example: 7:00 PM – 8:30 PM'
+      - name: location
+        type: string
+        description: 'For example: Zoom, or a street address'
+      - name: summary
+        label: Short summary
+        type: text
+      - name: body
+        label: Details
+        description: Agenda, directions, video call link, etc.
+        type: rich-text
+
+  - name: newsletters
+    label: Newsletters
+    type: collection
+    path: src/content/newsletters
+    filename: '{fields.date}-{primary}.md'
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        type: string
+        required: true
+        description: 'For example: Spring 2027 Newsletter'
+      - name: date
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+      - name: file
+        label: Newsletter file
+        description: Upload a PDF. Save Word documents as PDF first so they look the same for everyone.
+        type: file
+        options: { media: documents, extensions: [pdf] }
+      - name: summary
+        label: What's in this issue
+        type: text
+      - name: body
+        label: Extra notes (optional)
+        type: rich-text
+
+  - name: documents
+    label: Documents & Forms
+    type: collection
+    path: src/content/documents
+    filename: '{primary}.md'
+    view:
+      fields: [title, category, updated]
+      search: [title, description]
+      default: { sort: title, order: asc }
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: category
+        type: select
+        required: true
+        default: Forms
+        options:
+          values:
+            - Forms
+            - Governing Documents
+            - Policies & Guidelines
+            - Financial Reports
+            - Other
+      - name: file
+        type: file
+        required: true
+        description: Anything uploaded here can be downloaded by anyone on the internet.
+        options: { media: documents }
+      - name: description
+        type: text
+      - name: updated
+        label: Last updated
+        type: date
+        options: { format: yyyy-MM-dd }
+
+  - name: pages
+    label: Pages
+    type: collection
+    path: src/content/pages
+    filename: '{primary}.md'
+    view:
+      fields: [title, menu, order]
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        type: string
+        required: true
+        description: The page's web address is made from the title when the page is first created.
+      - name: description
+        type: text
+        description: Shown under the title and in search results.
+      - name: menu
+        label: Show in top menu
+        type: boolean
+        default: false
+      - name: order
+        label: Menu position
+        description: Lower numbers appear further left. Ties are sorted by title.
+        type: number
+        default: 50
+      - name: body
+        label: Page content
+        type: rich-text
+
+  - name: home
+    label: Home page
+    type: file
+    path: src/content/home.md
+    fields:
+      - name: heading
+        type: string
+        required: true
+      - name: intro
+        label: Introduction
+        type: text
+      - name: body
+        label: Welcome message
+        type: rich-text
+
+  - name: leadership
+    label: Leadership team
+    type: file
+    path: src/content/leadership.json
+    fields:
+      - name: members
+        label: Committee members
+        type: object
+        list:
+          collapsible: { collapsed: false, summary: '{role}: {name}' }
+        fields:
+          - name: role
+            type: string
+            required: true
+          - name: name
+            type: string
+            description: Leave blank to show "Vacant — volunteer needed".
+
+  - name: settings
+    label: Site settings
+    type: file
+    path: src/content/settings.json
+    fields:
+      - name: siteName
+        label: Full name
+        type: string
+        required: true
+      - name: shortName
+        label: Short name
+        type: string
+        required: true
+      - name: tagline
+        type: string
+      - name: email
+        label: Contact email
+        type: string
+      - name: mailingAddress
+        label: Mailing address
+        type: text
+      - name: alert
+        label: Announcement bar
+        description: A highlighted message across the top of every page.
+        type: object
+        fields:
+          - name: show
+            label: Show announcement
+            type: boolean
+          - name: message
+            type: string
+          - name: linkText
+            label: Link text
+            type: string
+          - name: link
+            description: 'A page on this site such as /dues/, or a full web address.'
+            type: string
+      - name: dues
+        label: Annual fee
+        type: object
+        fields:
+          - name: amount
+            type: string
+            description: 'For example: $175'
+          - name: deadline
+            type: string
+            description: 'For example: December 31, 2026'
+          - name: zelleEmail
+            label: Zelle email
+            type: string
+          - name: note
+            type: text
+      - name: boardDriveUrl
+        label: Board Google Drive folder link
+        description: The private, board-only Google Drive folder. Share it by email only, never "Anyone with the link".
+        type: string
+
+settings:
+  content:
+    merge: true
+  commit:
+    templates:
+      create: 'content: add {path}'
+      update: 'content: update {path}'
+      delete: 'content: delete {path}'
+      rename: 'content: rename {oldPath} to {newPath}'

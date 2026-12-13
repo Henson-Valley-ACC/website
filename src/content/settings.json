@@ -1,0 +1,20 @@
+{
+  "siteName": "Henson Valley Architectural Control Committee",
+  "shortName": "HVACC",
+  "tagline": "A volunteer-run community association in Fort Washington, Maryland",
+  "email": "hensonvalleyacc@gmail.com",
+  "mailingAddress": "Henson Valley Architectural Control Committee\nPO Box 442105\nFort Washington, MD 20749",
+  "dues": {
+    "amount": "$175",
+    "deadline": "December 31, 2026",
+    "zelleEmail": "hensonvalleyacc@gmail.com",
+    "note": "Annual fees are required by the Declaration of Covenants and Restrictions, Fran Del Subdivision."
+  },
+  "alert": {
+    "show": true,
+    "message": "2025 and 2026 annual fees ($175 per year) are due by December 31, 2026.",
+    "linkText": "How to pay",
+    "link": "/dues/"
+  },
+  "boardDriveUrl": ""
+}

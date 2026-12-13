@@ -1,0 +1,106 @@
+---
+import { getCollection } from 'astro:content';
+import '../styles/global.css';
+import { settings, url, RESERVED_SLUGS } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const pageTitle = title ? `${title} · ${settings.shortName}` : settings.siteName;
+const metaDescription = description ?? settings.tagline;
+
+const menuPages = (await getCollection('pages'))
+  .filter((p) => p.data.menu && !RESERVED_SLUGS.includes(p.id))
+  .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
+
+const nav = [
+  { href: '/', label: 'Home' },
+  ...menuPages.map((p) => ({ href: `/${p.id}/`, label: p.data.title })),
+  { href: '/news/', label: 'News' },
+  { href: '/events/', label: 'Events' },
+  { href: '/newsletters/', label: 'Newsletters' },
+  { href: '/documents/', label: 'Documents & Forms' },
+];
+
+const current = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => {
+  const full = url(href);
+  return href === '/' ? current === full : current.startsWith(full);
+};
+const alert = settings.alert;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <title>{pageTitle}</title>
+    {metaDescription && <meta name="description" content={metaDescription} />}
+    {noindex && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {
+      alert?.show && alert.message && (
+        <div class="alert" role="note">
+          <div class="wrap">
+            <span>{alert.message}</span>
+            {alert.link && <a href={url(alert.link)}>{alert.linkText || 'Learn more'}</a>}
+          </div>
+        </div>
+      )
+    }
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={url('/')}>
+          <img src={url('/favicon.svg')} alt="" width="40" height="40" />
+          <span>
+            <strong>{settings.shortName}</strong>
+            <small>{settings.siteName}</small>
+          </span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={url(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <strong>{settings.siteName}</strong>
+          {settings.tagline && <p>{settings.tagline}</p>}
+        </div>
+        <div>
+          <h2>Contact</h2>
+          {settings.email && <p><a href={`mailto:${settings.email}`}>{settings.email}</a></p>}
+          {settings.mailingAddress && <address>{settings.mailingAddress}</address>}
+        </div>
+        <div>
+          <h2>Committee</h2>
+          <p><a href={url('/board/')}>Board member access</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
