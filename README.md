@@ -4,7 +4,7 @@ The public website for the Henson Valley neighborhood in Fort Washington, MD. It
 and neighbors first; the homeowners association, the Henson Valley Architectural Control Committee (HVACC),
 appears as the volunteers who run it.
 
-- **Live site:** https://henson-valley-acc.github.io/website/
+- **Live site:** https://hensonvalley.org (domain registered at GoDaddy; DNS points to GitHub Pages)
 - **Website editor (Pages CMS):** https://app.pagescms.org/github/Henson-Valley-ACC/website/main
 - **Board-only documents:** a private Google Drive folder (linked from the site's *Board member access* page)
 
@@ -63,12 +63,26 @@ Built with [Astro](https://astro.build) (which runs on Vite) and deployed to Git
 
 ```sh
 npm install
-npm run dev       # http://localhost:4321/website/
+npm run dev       # http://localhost:4321/
 npm run build     # outputs dist/
 ```
 
 - Content lives in `src/content/` and is described twice: `src/content.config.ts` (site build) and `.pages.yml`
   (editor forms). Change both together.
 - Uploads: images in `public/uploads/`, documents in `public/files/`. Paths saved by the CMS start with `/`;
-  the base path (`/website`) is added at build time, and the deploy workflow takes it from GitHub Pages, so a
-  custom domain later needs no code change.
+  any base path is added at build time. The deploy workflow reads the site URL and base path from GitHub Pages,
+  so the custom domain (set in the repo's Settings → Pages) is the single source of truth.
+
+### Custom domain
+
+`hensonvalley.org` is registered at GoDaddy and set as the Pages custom domain. Its GoDaddy DNS records:
+
+| Type | Name | Value |
+|---|---|---|
+| A | @ | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 (one record each) |
+| AAAA | @ | 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153 (one record each) |
+| CNAME | www | henson-valley-acc.github.io |
+| TXT | _github-pages-challenge-henson-valley-acc | (value from the organization's Settings → Pages → Verified domains) |
+
+Keep the domain's auto-renew and the GoDaddy account under a committee-owned login so the site survives
+changes in board membership.

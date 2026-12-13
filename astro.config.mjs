@@ -3,8 +3,8 @@ import { defineConfig } from 'astro/config';
 
 // In GitHub Actions these come from actions/configure-pages, so the site keeps
 // working if the committee later adds a custom domain (base path becomes "").
-const site = process.env.SITE_URL || 'https://henson-valley-acc.github.io';
-const base = process.env.BASE_PATH ?? '/website';
+const site = process.env.SITE_URL || 'https://hensonvalley.org';
+const base = process.env.BASE_PATH ?? '';
 const basePrefix = base.replace(/\/$/, '');
 
 /**
