@@ -5,7 +5,7 @@ export interface Settings {
   siteName: string;
   shortName: string;
   tagline?: string;
-  associationName?: string;
+  committeeName?: string;
   email?: string;
   mailingAddress?: string;
   dues?: { amount?: string; deadline?: string; zelleEmail?: string; note?: string };

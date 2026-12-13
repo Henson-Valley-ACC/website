@@ -5,7 +5,7 @@ menu: true
 order: 50
 ---
 
-The homeowner's annual fee is required by the Declaration of Covenants and Restrictions, Fran Del Subdivision. It keeps the community running smoothly, helps attract new buyers, and maintains property values for every homeowner.
+The annual fee is required of every lot owner by the [Declaration of Covenants, Conditions and Restrictions, Fran-Del Subdivision](/documents/), and is collected by the Henson Valley Architectural Control Committee. It keeps the community running smoothly, helps attract new buyers, and maintains property values for every homeowner.
 
 ## What your fee pays for
 

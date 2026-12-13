@@ -236,8 +236,8 @@ content:
         required: true
       - name: tagline
         type: string
-      - name: associationName
-        label: Association name
+      - name: committeeName
+        label: Committee name
         description: Shown in the footer as the volunteers who run the site.
         type: string
       - name: email

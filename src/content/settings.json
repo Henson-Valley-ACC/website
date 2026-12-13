@@ -2,14 +2,14 @@
   "siteName": "Henson Valley",
   "shortName": "Henson Valley",
   "tagline": "A neighborhood in Fort Washington, Maryland",
-  "associationName": "Henson Valley Architectural Control Committee (HVACC)",
+  "committeeName": "Henson Valley Architectural Control Committee (HVACC)",
   "email": "hensonvalleyacc@gmail.com",
   "mailingAddress": "Henson Valley Architectural Control Committee\nPO Box 442105\nFort Washington, MD 20744",
   "dues": {
     "amount": "$175",
     "deadline": "December 31, 2026",
     "zelleEmail": "hensonvalleyacc@gmail.com",
-    "note": "Annual fees are required by the Declaration of Covenants and Restrictions, Fran Del Subdivision."
+    "note": "Annual fees are required by the Declaration of Covenants, Conditions and Restrictions, Fran-Del Subdivision."
   },
   "alert": {
     "show": true,

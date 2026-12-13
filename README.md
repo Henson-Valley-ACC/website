@@ -1,8 +1,9 @@
 # Henson Valley website
 
 The public website for the Henson Valley neighborhood in Fort Washington, MD. It is written for residents
-and neighbors first; the homeowners association, the Henson Valley Architectural Control Committee (HVACC),
-appears as the volunteers who run it.
+and neighbors first; the Henson Valley Architectural Control Committee (HVACC) appears as the volunteers who
+run it. Under the recorded covenants the HVACC is an architectural control committee, not an incorporated
+homeowners association, so the site avoids calling it an HOA.
 
 - **Live site:** https://hensonvalley.org (domain registered at GoDaddy; DNS points to GitHub Pages)
 - **Website editor (Pages CMS):** https://app.pagescms.org/github/Henson-Valley-ACC/website/main
@@ -28,7 +29,7 @@ You don't need GitHub or any technical tools.
 | **Pages** | General pages (Neighborhood Guide, Get Involved, Annual Fee, About…). Tick *Show in top menu* to add one to the menu; *Menu position* sets its place (News is 10, Events 20, Documents & Forms 80). |
 | **Home page** | The welcome heading and message. |
 | **Leadership team** | Roles and names. Leave a name blank to show "Vacant — volunteer needed." |
-| **Site settings** | Site name, association name, contact email, mailing address, annual fee details, the announcement bar, and the board Drive link. |
+| **Site settings** | Site name, committee name, contact email, mailing address, annual fee details, the announcement bar, and the board Drive link. |
 
 4. Click **Save**. The live site updates about one to two minutes later.
 

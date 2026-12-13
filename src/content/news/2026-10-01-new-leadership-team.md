@@ -1,5 +1,5 @@
 ---
-title: Meet your 2026–2027 association volunteers
+title: Meet your 2026–2027 committee volunteers
 date: 2026-10-01
 summary: Thank you to the outgoing team, and welcome to the newly elected volunteers.
 pinned: false
