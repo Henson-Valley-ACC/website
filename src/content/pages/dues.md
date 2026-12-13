@@ -19,7 +19,7 @@ The homeowner's annual fee is required by the Declaration of Covenants and Restr
 The annual fee is **$175**. If you have not paid for 2025 and/or 2026, please pay by **December 31, 2026**.
 
 - **Zelle:** send payment through your banking app to **hensonvalleyacc@gmail.com**. Please put your street address in the memo.
-- **Mail:** send a cashier's check or money order to Henson Valley Architectural Control Committee, PO Box 442105, Fort Washington, MD 20749.
+- **Mail:** send a cashier's check or money order to Henson Valley Architectural Control Committee, PO Box 442105, Fort Washington, MD 20744.
 
 ## Can't pay right now?
 
