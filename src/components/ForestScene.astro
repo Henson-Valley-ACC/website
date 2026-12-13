@@ -1,0 +1,148 @@
+---
+/**
+ * Decorative forest artwork, drawn as inline SVG so there are no image files to manage.
+ * - "valley": layered hills, trees and a few homes (home page header)
+ * - "treeline": a row of trees that rises out of the footer
+ * Trees are placed with a fixed seed, so the drawing is identical on every build.
+ */
+interface Props {
+  variant?: 'valley' | 'treeline';
+}
+const { variant = 'valley' } = Astro.props;
+
+const W = 1440;
+
+function random(seed: number) {
+  let s = seed;
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
+}
+
+type Wave = [amplitude: number, frequency: number, phase: number];
+const ground = (base: number, waves: Wave[]) => (x: number) =>
+  base + waves.reduce((y, [a, f, p]) => y + a * Math.sin(x * f + p), 0);
+
+function groundPath(fn: (x: number) => number, bottom: number) {
+  let d = `M0 ${bottom} L0 ${fn(0).toFixed(1)}`;
+  for (let x = 20; x <= W; x += 20) d += ` L${x} ${fn(x).toFixed(1)}`;
+  return `${d} L${W} ${bottom} Z`;
+}
+
+/** A three-tier pine whose base sits on (x, y). */
+function pine(x: number, y: number, h: number) {
+  const w = h * 0.52;
+  const pts: [number, number][] = [
+    [0, -h],
+    [0.36, -0.64],
+    [0.2, -0.64],
+    [0.5, -0.32],
+    [0.3, -0.32],
+    [0.62, 0.04],
+    [-0.62, 0.04],
+    [-0.3, -0.32],
+    [-0.5, -0.32],
+    [-0.2, -0.64],
+    [-0.36, -0.64],
+  ];
+  return (
+    'M' +
+    pts
+      .map(([dx, dy], i) => (i === 0 ? `${x} ${y - h}` : `${(x + dx * w).toFixed(1)} ${(y + dy * h).toFixed(1)}`))
+      .join(' L') +
+    ' Z'
+  );
+}
+
+/** A rounded broadleaf tree: three overlapping circles on a short trunk. */
+function broadleaf(x: number, y: number, h: number) {
+  const r = h * 0.34;
+  const cy = y - h + r;
+  const c = (cx: number, cyy: number, rr: number) =>
+    `M${(cx - rr).toFixed(1)} ${cyy.toFixed(1)} a${rr.toFixed(1)} ${rr.toFixed(1)} 0 1 1 ${(rr * 2).toFixed(1)} 0 a${rr.toFixed(1)} ${rr.toFixed(1)} 0 1 1 ${(-rr * 2).toFixed(1)} 0 Z`;
+  const trunk = `M${(x - h * 0.05).toFixed(1)} ${(cy + r * 0.6).toFixed(1)} h${(h * 0.1).toFixed(1)} V${y + 2} h${(-h * 0.1).toFixed(1)} Z`;
+  return c(x, cy, r) + c(x - r * 0.75, cy + r * 0.55, r * 0.8) + c(x + r * 0.75, cy + r * 0.55, r * 0.8) + trunk;
+}
+
+/** Scatter trees along a ground line, skipping any x inside `gaps`. */
+function forest(
+  fn: (x: number) => number,
+  opts: { seed: number; min: number; max: number; gapMin: number; gapMax: number; pineShare: number; gaps?: [number, number][] },
+) {
+  const r = random(opts.seed);
+  let d = '';
+  for (let x = -20; x < W + 30; x += opts.gapMin + r() * (opts.gapMax - opts.gapMin)) {
+    if (opts.gaps?.some(([a, b]) => x > a && x < b)) continue;
+    const h = opts.min + r() * (opts.max - opts.min);
+    const y = fn(x) + 3;
+    d += r() < opts.pineShare ? pine(x, y, h) : broadleaf(x, y, h);
+  }
+  return d;
+}
+
+/** A small house with a lit window, sitting on (x, y). */
+function house(x: number, y: number, s: number) {
+  return {
+    wall: `M${x - s / 2} ${y + 2} V${y - s * 0.55} H${x + s / 2} V${y + 2} Z`,
+    roof: `M${x - s * 0.62} ${y - s * 0.5} L${x} ${y - s * 1.02} L${x + s * 0.62} ${y - s * 0.5} Z`,
+    window: `M${x - s * 0.28} ${y - s * 0.4} h${s * 0.2} v${s * 0.18} h${-s * 0.2} Z M${x + s * 0.08} ${y - s * 0.4} h${s * 0.2} v${s * 0.18} h${-s * 0.2} Z`,
+  };
+}
+
+let layers: { d: string; fill: string }[] = [];
+let houses: ReturnType<typeof house>[] = [];
+let H = 0;
+
+if (variant === 'valley') {
+  H = 260;
+  const far = ground(150, [[16, 0.0042, 1.1], [9, 0.011, 0.3]]);
+  const mid = ground(192, [[13, 0.0051, 2.4], [7, 0.016, 0.5]]);
+  const near = ground(236, [[6, 0.0063, 0.2], [3, 0.021, 1.4]]);
+  const front = ground(252, [[4, 0.0039, 0.8]]);
+  const houseXs = [250, 300, 560, 990, 1040, 1250];
+
+  layers = [
+    { d: groundPath(far, H), fill: '#dce7d7' },
+    { d: forest(far, { seed: 11, min: 14, max: 28, gapMin: 10, gapMax: 26, pineShare: 0.7 }), fill: '#c8d9c2' },
+    { d: groundPath(mid, H), fill: '#b4caaf' },
+    {
+      d: forest(mid, { seed: 7, min: 20, max: 40, gapMin: 16, gapMax: 40, pineShare: 0.45, gaps: houseXs.map((x) => [x - 26, x + 26]) }),
+      fill: '#93b192',
+    },
+  ];
+  houses = houseXs.map((x, i) => house(x, mid(x), 22 + (i % 3) * 3));
+  layers.push(
+    { d: groundPath(near, H), fill: '#356a50' },
+    { d: forest(near, { seed: 3, min: 38, max: 78, gapMin: 18, gapMax: 38, pineShare: 0.55 }), fill: '#2b5a43' },
+    { d: groundPath(front, H), fill: 'var(--paper)' },
+  );
+} else {
+  H = 90;
+  const back = ground(70, [[5, 0.006, 0.9]]);
+  const front = ground(84, [[3, 0.008, 2.1]]);
+  layers = [
+    { d: forest(back, { seed: 21, min: 34, max: 62, gapMin: 14, gapMax: 30, pineShare: 0.6 }), fill: 'var(--green)' },
+    { d: groundPath(back, H), fill: 'var(--green)' },
+    { d: forest(front, { seed: 5, min: 24, max: 50, gapMin: 16, gapMax: 34, pineShare: 0.6 }), fill: 'var(--green-dark)' },
+    { d: groundPath(front, H), fill: 'var(--green-dark)' },
+  ];
+}
+---
+
+<svg
+  class={`forest forest-${variant}`}
+  viewBox={`0 0 ${W} ${H}`}
+  preserveAspectRatio="xMidYMax slice"
+  aria-hidden="true"
+  focusable="false"
+>
+  {layers.slice(0, 4).map((l) => <path d={l.d} fill={l.fill} />)}
+  {
+    houses.map((h) => (
+      <g>
+        <path d={h.wall} fill="#7e9c82" />
+        <path d={h.roof} fill="#5f7f66" />
+        <path d={h.window} fill="#f0cf8a" />
+      </g>
+    ))
+  }
+  {layers.slice(4).map((l) => <path d={l.d} fill={l.fill} />)}
+</svg>

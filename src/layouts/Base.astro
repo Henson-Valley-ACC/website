@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import '../styles/global.css';
+import ForestScene from '../components/ForestScene.astro';
 import { settings, url, RESERVED_SLUGS } from '../lib/site';
 
 interface Props {
@@ -86,6 +87,7 @@ const alert = settings.alert;
       <slot />
     </main>
 
+    <div class="footer-trees"><ForestScene variant="treeline" /></div>
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <div>

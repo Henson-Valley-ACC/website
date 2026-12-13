@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import NewsCard from '../components/NewsCard.astro';
 import EventItem from '../components/EventItem.astro';
+import ForestScene from '../components/ForestScene.astro';
 import { settings, url } from '../lib/site';
 import { getEvents, getNews } from '../lib/events';
 
@@ -21,9 +22,13 @@ const tiles = [
 ---
 
 <Base description={home.data.intro}>
-  <section class="hero">
-    <h1>{home.data.heading}</h1>
-    {home.data.intro && <p class="lede">{home.data.intro}</p>}
+  <section class="hero-scene">
+    <div class="wrap">
+      <p class="eyebrow">Fort Washington, Maryland</p>
+      <h1>{home.data.heading}</h1>
+      {home.data.intro && <p class="lede">{home.data.intro}</p>}
+    </div>
+    <ForestScene variant="valley" />
   </section>
 
   <div class="home-grid">

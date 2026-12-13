@@ -485,3 +485,99 @@ img {
 .leaders-page {
   margin-top: 2.5rem;
 }
+
+/* ---------- Forest theme ---------- */
+
+body {
+  overflow-x: clip;
+  background:
+    linear-gradient(180deg, #e8efe4 0, rgb(250 248 243 / 0) 520px) no-repeat,
+    var(--paper);
+}
+
+/* Faint topographic contour lines in the header: a nod to the valley */
+.site-header {
+  background-color: var(--green);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='160' viewBox='0 0 480 160'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.075' stroke-width='1.4'%3E%3Cpath d='M0 24 C40 24 80 8 120 8 S200 24 240 24 S320 40 360 40 S440 24 480 24'/%3E%3Cpath d='M0 48 C40 48 80 30 120 30 S200 50 240 50 S320 66 360 66 S440 48 480 48'/%3E%3Cpath d='M0 74 C40 74 80 54 120 54 S200 78 240 78 S320 94 360 94 S440 74 480 74'/%3E%3Cpath d='M0 102 C40 102 80 84 120 84 S200 104 240 104 S320 118 360 118 S440 102 480 102'/%3E%3Cpath d='M0 132 C40 132 80 116 120 116 S200 130 240 130 S320 146 360 146 S440 132 480 132'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 480px 160px;
+}
+
+.forest {
+  display: block;
+  width: 100%;
+}
+
+/* Home page: valley scene that runs edge to edge under the header */
+.hero-scene {
+  margin: -2.5rem calc(50% - 50vw) 2.25rem;
+  padding-top: clamp(2.25rem, 5vw, 3.75rem);
+  background: linear-gradient(180deg, #dfe9db 0%, #eef2e8 55%, var(--paper) 100%);
+}
+.hero-scene .wrap {
+  position: relative;
+  z-index: 1;
+}
+.hero-scene h1 {
+  font-size: clamp(2.3rem, 5vw, 3.4rem);
+  margin-bottom: 0.35em;
+}
+.hero-scene .lede {
+  color: #44524a;
+}
+.hero-scene .forest {
+  height: clamp(130px, 17vw, 250px);
+  margin-top: clamp(-0.5rem, 1vw, 1rem);
+}
+.eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9a6618;
+}
+
+/* Trees rising out of the footer */
+.footer-trees {
+  line-height: 0;
+  margin-top: 1rem;
+}
+.footer-trees .forest {
+  height: clamp(56px, 6.5vw, 90px);
+}
+
+/* A small leafy sprig under page titles */
+.page-header h1::after {
+  content: '';
+  display: block;
+  width: 150px;
+  height: 18px;
+  margin-top: 0.6rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='18' viewBox='0 0 150 18'%3E%3Cpath d='M30 9 H148' stroke='%23c8892f' stroke-width='1.5' stroke-linecap='round'/%3E%3Cg fill='%232f6b4f'%3E%3Cpath transform='rotate(-28 15 9)' d='M4 9 Q14 1 26 9 Q14 17 4 9Z'/%3E%3Cpath transform='rotate(28 15 9)' d='M4 9 Q14 1 26 9 Q14 17 4 9Z' fill='%234f8a6a'/%3E%3C/g%3E%3Ccircle cx='28' cy='9' r='2.2' fill='%23c8892f'/%3E%3C/svg%3E")
+    no-repeat left center;
+}
+
+/* Section headings on the home page get a matching leaf mark */
+.section-head h2,
+.stack > section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.section-head h2::before,
+.stack > section > h2::before {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 1 L13 7 H11 L15 13 H3 L7 7 H5 Z' fill='%232f6b4f'/%3E%3Crect x='8' y='13' width='2' height='4' fill='%239a6618'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* Cards and panels: a touch of depth */
+.card,
+.panel,
+.tile,
+.doc-list {
+  box-shadow: 0 1px 2px rgb(22 58 43 / 0.05), 0 4px 14px rgb(22 58 43 / 0.04);
+}
