@@ -1,10 +1,10 @@
 ---
-title: Our new community website
+title: A new website for Henson Valley neighbors
 date: 2026-12-13
-summary: Announcements, events, forms and meeting information — now in one place.
+summary: Neighborhood news, events, forms and who-to-call info, all in one place.
 pinned: true
 ---
 
-The HVACC is excited to launch our new website! It's our new home for community announcements and updates, upcoming events and meeting information, downloadable forms (such as closing fee and upgrade requests), and answers to common questions.
+Henson Valley has a new home on the web! Here you'll find neighborhood news, upcoming get-togethers and meetings, a [neighborhood guide](/neighborhood-guide/) for reporting streetlights and potholes, downloadable forms, and every seasonal newsletter.
 
-The site is maintained by HVACC volunteers. If something is missing or out of date, email hensonvalleyacc@gmail.com.
+The site is kept up by volunteer neighbors. If something is missing or out of date, or you have news to share, email hensonvalleyacc@gmail.com.

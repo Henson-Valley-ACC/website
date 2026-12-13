@@ -3,11 +3,14 @@ import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import { getNews } from '../../lib/events';
+import { url } from '../../lib/site';
 
 const news = await getNews();
 ---
 
-<Base title="News" description="Updates from the Henson Valley Architectural Control Committee.">
-  <PageHeader title="News" lede="Updates from the committee on community projects, repairs and announcements." />
+<Base title="Neighborhood News" description="What's happening around Henson Valley.">
+  <PageHeader title="Neighborhood News" lede="What's happening around Henson Valley: projects, repairs, announcements and neighbors making a difference.">
+    <p><a href={url('/newsletters/')}>Read the seasonal newsletters</a></p>
+  </PageHeader>
   {news.length ? <div class="cards">{news.map((post) => <NewsCard post={post} />)}</div> : <p class="muted">No news yet.</p>}
 </Base>

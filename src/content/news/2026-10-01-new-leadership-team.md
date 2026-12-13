@@ -1,5 +1,5 @@
 ---
-title: Introducing the 2026–2027 leadership team
+title: Meet your 2026–2027 association volunteers
 date: 2026-10-01
 summary: Thank you to the outgoing team, and welcome to the newly elected volunteers.
 pinned: false

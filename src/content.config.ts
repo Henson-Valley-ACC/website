@@ -22,6 +22,7 @@ const pages = defineCollection({
     description: optionalText,
     menu: z.boolean().default(false),
     order: z.number().default(50),
+    showLeadership: z.boolean().default(false),
   }),
 });
 

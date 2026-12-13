@@ -8,8 +8,8 @@ const issues = (await getCollection('newsletters')).sort((a, b) => b.data.date.v
 const rendered = await Promise.all(issues.map(async (i) => ({ issue: i, Content: (await render(i)).Content })));
 ---
 
-<Base title="Newsletters" description="HVACC seasonal newsletters.">
-  <PageHeader title="Newsletters" lede="The committee's seasonal newsletter, also mailed to every household." />
+<Base title="Newsletters" description="Henson Valley seasonal newsletters.">
+  <PageHeader title="Newsletters" lede="Henson Valley's seasonal newsletter, also mailed to every household." />
   {
     rendered.length ? (
       <div class="cards">

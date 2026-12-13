@@ -8,10 +8,10 @@ const { upcoming, past } = await getEvents();
 ---
 
 <Base title="Events & Meetings" description="Community meetings and neighborhood events in Henson Valley.">
-  <PageHeader title="Events & Meetings" lede="Community meetings are open to every homeowner. Come meet your neighbors and the committee." />
+  <PageHeader title="Events & Meetings" lede="Get-togethers, cleanups and community meetings. Every Henson Valley neighbor is welcome." />
   <section>
     <h2>Upcoming</h2>
-    {upcoming.length ? upcoming.map((e) => <EventItem event={e} showBody />) : <p class="muted">No events are scheduled right now. Check back soon.</p>}
+    {upcoming.length ? upcoming.map((e) => <EventItem event={e} showBody />) : <p class="muted">Nothing is on the calendar right now. Check back soon.</p>}
   </section>
   {
     past.length > 0 && (

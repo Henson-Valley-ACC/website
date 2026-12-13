@@ -2,7 +2,7 @@
 title: Home & Lawn Tips
 description: Seasonal tips for caring for your home and yard.
 menu: false
-order: 10
+order: 60
 ---
 
 ## Lawn and landscape (fall)

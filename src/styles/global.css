@@ -443,3 +443,45 @@ img {
   border-radius: var(--radius);
   margin-bottom: 1.5rem;
 }
+
+.site-footer .fine {
+  font-size: 0.85rem;
+  color: #b8cbbf;
+  margin-top: 0.75rem;
+}
+
+/* "Living in Henson Valley" tiles on the home page */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+.tile {
+  display: block;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.tile:hover {
+  border-color: var(--green);
+  border-left-color: var(--gold);
+  color: var(--ink);
+}
+.tile strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--green-dark);
+  margin-bottom: 0.2rem;
+}
+.tile span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.leaders-page {
+  margin-top: 2.5rem;
+}

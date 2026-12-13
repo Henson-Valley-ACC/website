@@ -1,24 +1,23 @@
 ---
-title: About HVACC
-description: Who we are and what the Henson Valley Architectural Control Committee does.
+title: About the Association
+description: Henson Valley's homeowners association, run by volunteer neighbors.
 menu: true
-order: 1
+order: 90
+showLeadership: true
 ---
 
-The Henson Valley Architectural Control Committee (HVACC) is a community member-based homeowners association serving the Fran Del Subdivision in Fort Washington, Prince George's County, Maryland.
+Henson Valley homes in the Fran Del Subdivision share a homeowners association: the **Henson Valley Architectural Control Committee (HVACC)**. It isn't a management company. It's a small team of volunteer neighbors, elected for one-year terms, who take care of the things we all share.
 
-The committee is made up of volunteer neighbors elected to a one-year term. Our work includes:
+## What the association does
 
-- Landscaping and grounds maintenance of common areas
-- Community improvements, such as the boundary fence along Palmer Road and the monuments at the Fran Del Drive entrance
-- Working with Pepco and Prince George's County on streetlights, roads, sidewalks and the community pond
-- Neighborhood events and communications, including this website and our seasonal newsletter
-- Insurance coverage for the community
+- Keeps common areas mowed and landscaped
+- Looks after the boundary fence along Palmer Road and the monuments and sign at the Fran Del Drive entrance
+- Speaks up for the neighborhood with Pepco and Prince George's County about streetlights, roads, sidewalks and the community pond
+- Carries insurance for the community
+- Organizes neighborhood events and keeps everyone informed through this website and the seasonal newsletter
 
-## Our commitment
+These are paid for by the [annual homeowner fee](/dues/), which is required by the Declaration of Covenants and Restrictions, Fran Del Subdivision.
 
-This website reflects the committee's commitment to transparency, communication, and building a stronger, more engaged and inclusive community.
+## Everyone is welcome
 
-## Get involved
-
-Every homeowner is welcome at our community meetings. See [Events](/events/) for upcoming dates, or [volunteer](/volunteer/) with a project.
+Community meetings are open to every resident. See [Events](/events/) for upcoming dates, or [get involved](/volunteer/) with a project. The association is only as strong as the neighbors who take part.

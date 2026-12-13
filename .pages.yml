@@ -175,9 +175,14 @@ content:
         default: false
       - name: order
         label: Menu position
-        description: Lower numbers appear further left. Ties are sorted by title.
+        description: 'Lower numbers appear further left. Built-in sections: News 10, Events 20, Documents & Forms 80.'
         type: number
         default: 50
+      - name: showLeadership
+        label: Show leadership team
+        description: Lists the Leadership team at the bottom of this page.
+        type: boolean
+        default: false
       - name: body
         label: Page content
         type: rich-text
@@ -221,14 +226,19 @@ content:
     path: src/content/settings.json
     fields:
       - name: siteName
-        label: Full name
+        label: Site name
         type: string
         required: true
       - name: shortName
         label: Short name
+        description: Used in browser tab titles.
         type: string
         required: true
       - name: tagline
+        type: string
+      - name: associationName
+        label: Association name
+        description: Shown in the footer as the volunteers who run the site.
         type: string
       - name: email
         label: Contact email

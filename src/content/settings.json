@@ -1,7 +1,8 @@
 {
-  "siteName": "Henson Valley Architectural Control Committee",
-  "shortName": "HVACC",
-  "tagline": "A volunteer-run community association in Fort Washington, Maryland",
+  "siteName": "Henson Valley",
+  "shortName": "Henson Valley",
+  "tagline": "A neighborhood in Fort Washington, Maryland",
+  "associationName": "Henson Valley Architectural Control Committee (HVACC)",
   "email": "hensonvalleyacc@gmail.com",
   "mailingAddress": "Henson Valley Architectural Control Committee\nPO Box 442105\nFort Washington, MD 20744",
   "dues": {

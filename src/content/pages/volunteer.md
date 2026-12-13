@@ -1,8 +1,8 @@
 ---
-title: Volunteer
-description: Help your neighbors and shape the future of Henson Valley.
+title: Get Involved
+description: Meet your neighbors and help shape the future of Henson Valley.
 menu: true
-order: 3
+order: 40
 ---
 
 Our neighborhood thrives when residents get involved. Whether you can spare an hour or take on a recurring role, your participation makes a meaningful difference — and it's a great way to meet your neighbors.

@@ -1,5 +1,5 @@
 ---
-title: Boundary fence along Palmer Road cleared
+title: Neighbors clear the Palmer Road fence line
 date: 2026-12-09
 summary: Two resident volunteers removed overgrown branches, fallen limbs and invasive vines from the community fence line.
 pinned: false

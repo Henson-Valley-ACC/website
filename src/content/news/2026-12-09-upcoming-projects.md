@@ -1,5 +1,5 @@
 ---
-title: Upcoming community projects
+title: What's next for the neighborhood
 date: 2026-12-09
 summary: Fence repair, entrance monuments and the community pond are next on the committee's list.
 pinned: false

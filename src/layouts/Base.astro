@@ -17,14 +17,15 @@ const menuPages = (await getCollection('pages'))
   .filter((p) => p.data.menu && !RESERVED_SLUGS.includes(p.id))
   .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
 
+// Built-in sections have fixed menu positions; editors place their own pages
+// around them with "Menu position" in Pages CMS (see .pages.yml).
 const nav = [
-  { href: '/', label: 'Home' },
-  ...menuPages.map((p) => ({ href: `/${p.id}/`, label: p.data.title })),
-  { href: '/news/', label: 'News' },
-  { href: '/events/', label: 'Events' },
-  { href: '/newsletters/', label: 'Newsletters' },
-  { href: '/documents/', label: 'Documents & Forms' },
-];
+  { href: '/news/', label: 'News', order: 10 },
+  { href: '/events/', label: 'Events', order: 20 },
+  { href: '/documents/', label: 'Documents & Forms', order: 80 },
+  ...menuPages.map((p) => ({ href: `/${p.id}/`, label: p.data.title, order: p.data.order })),
+].sort((a, b) => a.order - b.order);
+nav.unshift({ href: '/', label: 'Home', order: 0 });
 
 const current = Astro.url.pathname.replace(/\/?$/, '/');
 const isCurrent = (href: string) => {
@@ -61,8 +62,8 @@ const alert = settings.alert;
         <a class="brand" href={url('/')}>
           <img src={url('/favicon.svg')} alt="" width="40" height="40" />
           <span>
-            <strong>{settings.shortName}</strong>
-            <small>{settings.siteName}</small>
+            <strong>{settings.siteName}</strong>
+            {settings.tagline && <small>{settings.tagline}</small>}
           </span>
         </a>
         <nav aria-label="Main">
@@ -90,6 +91,13 @@ const alert = settings.alert;
         <div>
           <strong>{settings.siteName}</strong>
           {settings.tagline && <p>{settings.tagline}</p>}
+          {
+            settings.associationName && (
+              <p class="fine">
+                This site is run by volunteer neighbors of the {settings.associationName}, our homeowners association.
+              </p>
+            )
+          }
         </div>
         <div>
           <h2>Contact</h2>
@@ -97,7 +105,9 @@ const alert = settings.alert;
           {settings.mailingAddress && <address>{settings.mailingAddress}</address>}
         </div>
         <div>
-          <h2>Committee</h2>
+          <h2>More</h2>
+          <p><a href={url('/newsletters/')}>Newsletters</a></p>
+          <p><a href={url('/home-tips/')}>Home & lawn tips</a></p>
           <p><a href={url('/board/')}>Board member access</a></p>
         </div>
       </div>

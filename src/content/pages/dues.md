@@ -1,8 +1,8 @@
 ---
-title: Annual Fees
-description: How much the annual homeowner fee is, what it pays for, and how to pay.
+title: Annual Fee
+description: What the annual homeowner fee pays for, and how to pay.
 menu: true
-order: 2
+order: 50
 ---
 
 The homeowner's annual fee is required by the Declaration of Covenants and Restrictions, Fran Del Subdivision. It keeps the community running smoothly, helps attract new buyers, and maintains property values for every homeowner.

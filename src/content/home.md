@@ -1,8 +1,8 @@
 ---
 heading: Welcome to Henson Valley
-intro: News, events, forms and annual fee information for homeowners in the Henson Valley community of Fort Washington, Maryland.
+intro: A neighborhood of homes off Palmer Road in Fort Washington, Maryland. Here you'll find neighborhood news, upcoming get-togethers, and what you need to know as a Henson Valley resident.
 ---
 
-The Henson Valley Architectural Control Committee (HVACC) is a team of volunteer neighbors who look after the safety, appearance and upkeep of our community. We maintain common areas, work with Pepco and Prince George's County on streetlights, roads and sidewalks, and keep homeowners informed.
+Henson Valley is what our neighbors make it. This year residents volunteered to clear the boundary fence along Palmer Road, the association got Pepco to fix streetlights that had been dark for years, and plans are underway to restore the monuments at the Fran Del Drive entrance.
 
-Questions or ideas? We'd love to hear from you.
+Whether you've lived here for decades or just moved in, welcome. Say hello at the next community meeting, or lend a hand with a neighborhood project.

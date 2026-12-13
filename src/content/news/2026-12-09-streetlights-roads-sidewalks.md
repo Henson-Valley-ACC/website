@@ -1,7 +1,7 @@
 ---
-title: Streetlights, roads and sidewalks
+title: Brighter streets and safer sidewalks
 date: 2026-12-09
-summary: The committee is working with Pepco and Prince George's County to fix lights, roads and sidewalks.
+summary: Long-dark streetlights are back on, and the county has been asked to repair our roads and sidewalks.
 pinned: false
 ---
 
@@ -11,4 +11,4 @@ The leadership team reported flickering and burned-out streetlights to Pepco. Pe
 
 ## Roads and sidewalks
 
-A neighborhood assessment found roads and sidewalks in need of repair. The committee has asked Prince George's County to repair them so they remain up to code. If you notice something that should be reported to the county, please report it — we're in this together.
+A neighborhood assessment found roads and sidewalks in need of repair. The committee has asked Prince George's County to repair them so they remain up to code. See something that needs fixing? The [neighborhood guide](/neighborhood-guide/) explains how to report it. We're in this together.
